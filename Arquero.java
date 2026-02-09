@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.Scanner;
 
 public class Arquero extends Personatge {
     private int daño = 2;
@@ -34,6 +35,86 @@ public class Arquero extends Personatge {
     @Override
     public void opciones(ArrayList<Personatge> arena) {
 
+        asciiDibujo();
+
+        menuArquero();
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("\n--> ");
+
+        int respuesta = sc.nextInt();
+
+        switch (respuesta) {
+            case 1:
+                System.out.println("A quien quieres atacar? 0-" + arena.size());
+                for (int i = 0; i < arena.size(); i++) {
+                    System.out.println(i + ". " + arena.get(i).nombreHeroe);
+                }
+                int varAtaque = sc.nextInt();
+
+                atacar(arena.get(varAtaque));
+
+                super.xp++;
+
+                subidaNivel(xp);
+
+                if (arena.get(varAtaque).puntosVida <= 0) {
+                    arena.remove(varAtaque);
+                }
+                sc.nextLine();
+                sc.nextLine();
+                break;
+            case 2:
+                System.out.println("Curandote...");
+                sc.nextLine();
+                super.curarse();
+                break;
+        }
+
+    }
+
+    public void menuArquero() {
+        try {
+            Thread.sleep(1000); // Pausa de 1 segundo
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println("""
+                  ██████████████████████████████████████████████████████████████████                     \s
+                ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██                   \s
+                ██░░████░░░░░░░░██████░░██████░░██████░░██████░░██████░░██████░░██░░██                   \s
+                ██░░░░██░░░░░░░░██░░██░░░░██░░░░██░░██░░██░░░░░░██░░██░░██░░██░░██░░██                   \s
+                ██░░░░██░░░░░░░░██████░░░░██░░░░██████░░██░░░░░░██████░░████░░░░██░░██                   \s
+                ██░░░░██░░░░░░░░██░░██░░░░██░░░░██░░██░░██░░░░░░██░░██░░██░░██░░░░░░██                   \s
+                ██░░██████░░██░░██░░██░░░░██░░░░██░░██░░██████░░██░░██░░██░░██░░██░░██                   \s
+                ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██                   \s
+                  ██████████████████████████████████████████████████████████████████                     \s
+                """);
+
+        try {
+            Thread.sleep(1000); // Pausa de 1 segundo
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        System.out.println("""
+                  ████████████████████████████████████████████████████
+                ██░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██
+                ██░░██░░██░░░░░░██░░░░██░░██████░░██████░░██░░░░░░██░░██
+                ██░░░░░░██░░░░░░██░░░░██░░██░░░░░░██░░██░░██░░░░░░██░░██
+                ██░░░░██░░░░░░░░████████░░██████░░██████░░██░░░░░░██░░██
+                ██░░██░░░░░░░░░░██░░░░██░░██░░░░░░██░░██░░██░░░░░░░░░░██
+                ██░░██████░░██░░██░░░░██░░██████░░██░░██░░██████░░██░░██
+                ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██
+                  ████████████████████████████████████████████████████
+                """);
+
+        try {
+            Thread.sleep(1000); // Pausa de 1 segundo
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
     public void asciiDibujo() {

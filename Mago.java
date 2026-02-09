@@ -62,6 +62,10 @@ public class Mago extends Personatge {
 
                 atacar(arena.get(varAtaque));
 
+                super.xp++;
+
+                subidaNivel(xp);
+
                 if (arena.get(varAtaque).puntosVida <= 0) {
                     arena.remove(varAtaque);
                 }
@@ -84,11 +88,6 @@ public class Mago extends Personatge {
     }
 
     public void menuMago() {
-        try {
-            Thread.sleep(1000); // Pausa de 1 segundo
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
         try {
             Thread.sleep(1000); // Pausa de 1 segundo
         } catch (InterruptedException e) {
